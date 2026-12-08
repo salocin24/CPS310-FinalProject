@@ -1,6 +1,13 @@
 """CPS 310 Recipe & Meal Planner starter application."""
 
-from recipe_utils import random_recipe, search_by_ingredient, filter_by_category, load_config, load_recipes, search_by_name
+from recipe_utils import (
+    filter_by_category,
+    load_config,
+    load_recipes,
+    random_recipe,
+    search_by_ingredient,
+    search_by_name,
+)
 
 
 def display_recipe(recipe):
