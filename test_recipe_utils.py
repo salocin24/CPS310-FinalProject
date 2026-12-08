@@ -1,9 +1,17 @@
 """Tests for the starter Recipe & Meal Planner."""
 
 import json
+
 import pytest
 
-from recipe_utils import random_recipe, filter_by_category, load_config, load_recipes, search_by_ingredient, search_by_name
+from recipe_utils import (
+    filter_by_category,
+    load_config,
+    load_recipes,
+    random_recipe,
+    search_by_ingredient,
+    search_by_name,
+)
 
 
 def test_search_by_name_finds_partial_match():
