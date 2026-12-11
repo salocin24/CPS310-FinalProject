@@ -13,3 +13,13 @@ __pycache__/
 # Coverage data
 .coverage
 htmlcov/
+
+# Secrets / local environment
+.env
+.env.*
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
