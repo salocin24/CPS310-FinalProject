@@ -117,7 +117,6 @@ def main():
             else:
                 print("\nHow about this one?")
                 display_recipe(recipe)
-            break
         elif choice == "7":
             scale_recipe_menu(recipes)
         elif choice == "8":

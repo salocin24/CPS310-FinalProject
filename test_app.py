@@ -44,7 +44,9 @@ def test_main_menu_options(monkeypatch, capsys):
 def test_main_random_meal(monkeypatch, capsys):
     feed_input(monkeypatch, "6", "8")
     app.main()
-    assert "How about this one?" in capsys.readouterr().out
+    out = capsys.readouterr().out
+    assert "How about this one?" in out
+    assert "Goodbye!" in out
 
 def test_scale_recipe_menu_valid(monkeypatch, capsys):
     feed_input(monkeypatch, "1", "8")
