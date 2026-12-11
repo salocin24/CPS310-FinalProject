@@ -1,0 +1,27 @@
+# Git and CI
+.git/
+.github/
+.gitignore
+
+# Virtual environments
+.venv/
+venv/
+
+# Python and tool caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Coverage and lint output
+.coverage
+htmlcov/
+coverage_*.txt
+*_ruff.txt
+
+# Secrets / local config
+.env
+
+# Docker files themselves
+Dockerfile
+.dockerignore
