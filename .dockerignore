@@ -16,8 +16,7 @@ __pycache__/
 # Coverage and lint output
 .coverage
 htmlcov/
-coverage_*.txt
-*_ruff.txt
+tool-reports/
 
 # Secrets / local config
 .env
