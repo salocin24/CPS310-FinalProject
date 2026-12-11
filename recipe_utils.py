@@ -1,5 +1,6 @@
 """Utility functions for the Recipe & Meal Planner."""
 
+import copy
 import json
 import random
 
@@ -52,3 +53,20 @@ def random_recipe(recipes):
     if not recipes:
         return None
     return random.choice(recipes)
+
+def scale_recipe(recipe, new_servings):
+    """Return a copy of the recipe with ingredient quantities scaled to new_servings.
+    The original recipe is not changed. Raises ValueError if new_servings is not
+    a positive whole number.
+    """
+    if not isinstance(new_servings, int):
+        raise ValueError("Servings must be a whole number.")
+    if new_servings <= 0:
+        raise ValueError("Servings must be greater than 0.")
+
+    factor = new_servings / recipe["servings"]
+    scaled = copy.deepcopy(recipe)
+    scaled["servings"] = new_servings
+    for item in scaled["ingredients"]:
+        item["quantity"] = round(item["quantity"] * factor, 2)
+    return scaled
