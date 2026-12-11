@@ -7,6 +7,7 @@ from recipe_utils import (
     random_recipe,
     search_by_ingredient,
     search_by_name,
+    scale_recipe
 )
 
 
@@ -53,6 +54,29 @@ def choose_recipe(recipes):
 
     display_recipe(recipes[selection - 1])
 
+def scale_recipe_menu(recipes):
+    """Prompt the user to pick a recipe and a serving size, then show the scaled recipe"""
+    list_recipes(recipes)
+    if not recipes:
+        return
+
+    try:
+        selection = int(input("\nEnter recipe number: "))
+    except ValueError:
+        print("Invalid selection.")
+        return
+
+    if selection < 1 or selection > len(recipes):
+        print("Invalid selection.")
+        return
+
+    try:
+        servings = int(input("Enter new number of servings: "))
+        scaled = scale_recipe(recipes[selection - 1], servings)
+    except ValueError:
+        print("Servings must be a whole number greater than 0.")
+        return
+    display_recipe(scaled)
 
 def main():
     """Run the starter Recipe & Meal Planner."""
@@ -68,7 +92,8 @@ def main():
         print("4. View recipe details")
         print("5. Search recipes by ingredient")
         print("6. Suggest a random meal")
-        print("7. Exit")
+        print("7. Scale a recipe by servings")
+        print("8. Exit")
 
         choice = input("\nChoose an option: ").strip()
 
@@ -94,10 +119,12 @@ def main():
                 display_recipe(recipe)
             break
         elif choice == "7":
+            scale_recipe_menu(recipes)
+        elif choice == "8":
             print("Goodbye!")
             break
         else:
-            print("Invalid option. Please choose 1-7.")
+            print("Invalid option. Please choose 1-8.")
 
 
 if __name__ == "__main__":
