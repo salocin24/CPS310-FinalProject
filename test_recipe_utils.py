@@ -11,6 +11,7 @@ from recipe_utils import (
     random_recipe,
     search_by_ingredient,
     search_by_name,
+    scale_recipe
 )
 
 
@@ -120,3 +121,44 @@ def test_random_recipe_returns_none_for_empty_list():
 def test_random_recipe_returns_only_recipe_in_single_item_list():
     recipes = [{"name": "Berry Smoothie", "ingredients": []}]
     assert random_recipe(recipes) == recipes[0]
+
+@pytest.fixture
+def pancakes():
+    return {
+        "name": "Pancakes",
+        "servings": 4,
+        "ingredients": [
+            {"name": "flour", "quantity": 2, "unit": "cups"},
+            {"name": "milk", "quantity": 1.5, "unit": "cups"},
+        ],
+    }
+
+@pytest.mark.parametrize(
+    "new_servings, expected_flour, expected_milk",
+    [
+        (8, 4, 3),        # scale up
+        (2, 1, 0.75),     # scale down
+        (4, 2, 1.5),      # same servings (boundary)
+        (1, 0.5, 0.38),   # smallest valid servings, rounded to 2 places
+    ],
+)
+
+def test_scale_recipe_scales_quantities(pancakes, new_servings, expected_flour, expected_milk):
+    result = scale_recipe(pancakes, new_servings)
+    assert result["servings"] == new_servings
+    assert result["ingredients"][0]["quantity"] == expected_flour
+    assert result["ingredients"][1]["quantity"] == expected_milk
+
+def test_scale_recipe_does_not_change_original(pancakes):
+    scale_recipe(pancakes, 8)
+    assert pancakes["servings"] == 4
+    assert pancakes["ingredients"][0]["quantity"] == 2
+
+def test_scale_recipe_with_no_ingredients():
+    recipe = {"name": "Water", "servings": 1, "ingredients": []}
+    assert scale_recipe(recipe, 3)["ingredients"] == []
+
+@pytest.mark.parametrize("bad_servings", [0, -2, 2.5, "4", None])
+def test_scale_recipe_rejects_invalid_servings(pancakes, bad_servings):
+    with pytest.raises(ValueError):
+        scale_recipe(pancakes, bad_servings)
